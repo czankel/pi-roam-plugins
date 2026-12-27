@@ -4,6 +4,7 @@
 	"private": true,
 	"type": "module",
 	"description": "A monorepo of independently selectable Pi Roam plugins.",
+	"repository": "github:czankel/pi-roam-plugins",
 	"workspaces": ["packages/*"],
 	"chord": {
 		"plugins": ["packages/*"]

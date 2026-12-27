@@ -5,6 +5,11 @@
 	"keywords": [
 		"pi-roam-plugin"
 	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/czankel/pi-roam-plugins.git",
+		"directory": "packages/custom-providers"
+	},
 	"license": "MIT",
 	"type": "module",
 	"exports": {
