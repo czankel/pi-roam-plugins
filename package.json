@@ -1,0 +1,17 @@
+{
+	"name": "czankel-pi-roam-plugins",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "A monorepo of independently selectable Pi Roam plugins.",
+	"workspaces": ["packages/*"],
+	"chord": {
+		"plugins": ["packages/*"]
+	},
+	"scripts": {
+		"format": "npm run format --workspaces --if-present",
+		"check": "pi-roam plugin check . && npm run check --workspaces --if-present",
+		"test": "npm run test --workspaces --if-present",
+		"test:page": "npm run test:page --workspaces --if-present"
+	}
+}

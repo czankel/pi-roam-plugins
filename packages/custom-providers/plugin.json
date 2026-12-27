@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "czankel.custom-providers",
+	"version": "0.1.0",
+	"title": "Custom Providers",
+	"requires": ["pi.providers", "pi.secrets"],
+	"description": "Discover models from compatible API endpoints and add them to Pi Roam's model picker. API keys are optional and stored in Pi's encrypted vault."
+}

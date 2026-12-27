@@ -1,0 +1,18 @@
+.saveRow {
+	display: flex;
+	justify-content: flex-end;
+	inline-size: 100%;
+}
+
+.statusDot {
+	display: inline-block;
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+	margin-inline-end: var(--semantic-dimension-space-gap-x-small);
+	border-radius: 50%;
+	background: var(--semantic-color-icon-warning);
+}
+
+.statusDot[data-connected] {
+	background: var(--semantic-color-icon-positive);
+}
