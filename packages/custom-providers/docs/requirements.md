@@ -58,11 +58,11 @@ Changing the normalized Base URL clears the saved key and discovered catalog; th
 
 ## Catalog and model defaults
 
-Discovered IDs are used as both model IDs and display names. The implementation supplies text input, no reasoning support, a 32,000-token context window, a 4,096-token output limit, and zeroed cost metadata unless the endpoint/model definition is extended later.
+Discovered IDs are used as both model IDs and display names. The implementation uses a valid advertised context size from the model-list response when present (`context_length`, `context_window`, `contextWindow`, `capabilities.limits.context_window`, or `max_model_len`); otherwise it falls back to a 32,000-token context window. Other defaults are text input, no reasoning support, a 4,096-token output limit, and zeroed cost metadata.
 
 ## Verification
 
-The monorepo’s formatting, TypeScript, Biome, and plugin checks pass; all six discovery tests pass. Pi discovers and loads the `czankel.custom-providers` workspace from the monorepo root without page errors. Plugin checking reports a non-blocking tool-name word-segmentation warning for `custom-providers` in its `plugin.json`.
+The monorepo’s formatting, TypeScript, Biome, and plugin checks pass; all seven discovery tests pass. Pi discovers and loads the `czankel.custom-providers` workspace from the monorepo root without page errors. Plugin checking reports a non-blocking tool-name word-segmentation warning for `custom-providers` in its `plugin.json`.
 
 ## Plugin identity
 

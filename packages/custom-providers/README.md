@@ -13,7 +13,7 @@ API keys are optional, including at Make. Supplied keys are encrypted in Pi's se
 
 ## Model metadata
 
-The compatible model-list API generally returns IDs, not reliable context limits, pricing, or reasoning support. Until configurable metadata is added, the plugin uses conservative defaults: text-only, non-reasoning, 32k context, 4k max output, zero cost.
+The plugin uses an advertised context limit from `/v1/models` when available (`context_length`, `context_window`, `contextWindow`, `capabilities.limits.context_window`, or `max_model_len`). If the endpoint omits a valid positive integer, it falls back to 32k. Other metadata still uses conservative defaults: text-only, non-reasoning, 4k max output, and zero cost.
 
 ## Development
 

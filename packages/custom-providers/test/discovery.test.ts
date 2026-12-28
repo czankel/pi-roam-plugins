@@ -24,6 +24,27 @@ test("parseModelsResponse filters invalid and duplicate IDs and sorts the result
 	);
 });
 
+test("parseModelsResponse uses advertised context metadata and skips invalid values", () => {
+	assert.deepEqual(
+		parseModelsResponse({
+			data: [
+				{ id: "top-level", context_length: 1_048_576 },
+				{ id: "nested", capabilities: { limits: { context_window: 131_072 } } },
+				{ id: "vllm", max_model_len: 65_536 },
+				{ id: "invalid", context_length: 0, max_model_len: "32768" },
+				{ id: "default" },
+			],
+		}),
+		[
+			{ id: "default", name: "default" },
+			{ id: "invalid", name: "invalid", contextWindow: 32_768 },
+			{ id: "nested", name: "nested", contextWindow: 131_072 },
+			{ id: "top-level", name: "top-level", contextWindow: 1_048_576 },
+			{ id: "vllm", name: "vllm", contextWindow: 65_536 },
+		],
+	);
+});
+
 test("model discovery sends an optional bearer key only when provided", async () => {
 	let authorization: string | null | undefined;
 	const fetcher = async (_url: string | URL | Request, init?: RequestInit) => {

@@ -88,7 +88,7 @@ function normalizedApiRoot(baseUrl: string): string {
 }
 
 function modelsFor(discovered: DiscoveredModel[], api: EndpointCatalog["api"], baseUrl: string): EndpointModel[] {
-	return discovered.map(({ id, name }) => ({
+	return discovered.map(({ id, name, contextWindow }) => ({
 		id,
 		name,
 		api,
@@ -97,7 +97,7 @@ function modelsFor(discovered: DiscoveredModel[], api: EndpointCatalog["api"], b
 		reasoning: false,
 		input: ["text"],
 		cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
-		contextWindow: 32_000,
+		contextWindow: contextWindow ?? 32_000,
 		maxTokens: 4_096,
 	}));
 }

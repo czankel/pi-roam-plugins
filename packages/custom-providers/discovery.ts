@@ -1,6 +1,6 @@
 /** Helpers for discovering models from an endpoint with a compatible model-list API. */
 
-export type DiscoveredModel = { id: string; name: string };
+export type DiscoveredModel = { id: string; name: string; contextWindow?: number };
 
 /**
  * Normalize a model endpoint's API root (usually ending in `/v1`) and return the
@@ -27,6 +27,29 @@ export function modelsUrl(baseUrl: string): string {
 	return url.toString();
 }
 
+/** A positive safe integer from a model's advertised context metadata. */
+function contextWindowOf(model: unknown): number | undefined {
+	const property = (value: unknown, key: string): unknown =>
+		typeof value === "object" && value !== null && key in value ? value[key as keyof typeof value] : undefined;
+	const limits = property(property(model, "capabilities"), "limits");
+	for (const value of [
+		property(model, "context_length"),
+		property(model, "context_window"),
+		property(model, "contextWindow"),
+		property(limits, "context_window"),
+		property(model, "max_model_len"),
+	]) {
+		const parsed =
+			typeof value === "number"
+				? value
+				: typeof value === "string" && /^\d+$/.test(value)
+					? Number(value)
+					: Number.NaN;
+		if (Number.isSafeInteger(parsed) && parsed > 0) return parsed;
+	}
+	return undefined;
+}
+
 /** Parse and validate the standard `{ data: [{ id }] }` model-list response. */
 export function parseModelsResponse(value: unknown): DiscoveredModel[] {
 	if (typeof value !== "object" || value === null || !("data" in value) || !Array.isArray(value.data)) {
@@ -39,7 +62,8 @@ export function parseModelsResponse(value: unknown): DiscoveredModel[] {
 		const id = item.id.trim();
 		if (!id || seen.has(id)) continue;
 		seen.add(id);
-		models.push({ id, name: id });
+		const contextWindow = contextWindowOf(item);
+		models.push({ id, name: id, ...(contextWindow === undefined ? {} : { contextWindow }) });
 	}
 	if (value.data.length > 0 && models.length === 0) {
 		throw new Error("The endpoint returned a model list with no usable model IDs.");
